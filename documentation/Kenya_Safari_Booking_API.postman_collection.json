@@ -1,0 +1,613 @@
+{
+  "info": {
+    "name": "Kenya Safari Booking API",
+    "description": "API documentation for Kenya Safari Booking Platform\n\nThis collection includes endpoints for:\n- Tour Service (Port 8081)\n- Hotel Service (Port 8082)\n- Booking Service (Port 8083)\n\nAll prices are in Kenyan Shillings (KES)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "tour_service_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "hotel_service_url",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "booking_service_url",
+      "value": "http://localhost:8083"
+    }
+  ],
+  "item": [
+    {
+      "name": "Tour Service",
+      "description": "Endpoints for managing safari tours and destinations",
+      "item": [
+        {
+          "name": "Tours",
+          "item": [
+            {
+              "name": "Get All Tours",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/tours",
+                "description": "Retrieve all tours including inactive ones"
+              }
+            },
+            {
+              "name": "Get Active Tours",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/tours/active",
+                "description": "Retrieve only active tours available for booking"
+              }
+            },
+            {
+              "name": "Get Tour by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/tours/1",
+                "description": "Retrieve a specific tour by its ID"
+              }
+            },
+            {
+              "name": "Search Tours by Name",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/tours/search?name=Mara",
+                "description": "Search tours by name (case-insensitive)"
+              }
+            },
+            {
+              "name": "Get Tours by Price Range",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/tours/price-range?minPrice=100000&maxPrice=200000",
+                "description": "Filter tours by price range in KES"
+              }
+            },
+            {
+              "name": "Get Tours by Duration",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/tours/duration/4",
+                "description": "Get tours with specific duration in days"
+              }
+            },
+            {
+              "name": "Get Tours by Destination",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/tours/destination/1",
+                "description": "Get all tours that include a specific destination"
+              }
+            },
+            {
+              "name": "Create Tour",
+              "request": {
+                "method": "POST",
+                "url": "{{tour_service_url}}/api/tours",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"New Safari Adventure\",\n  \"description\": \"An exciting new safari experience\",\n  \"pricePerPerson\": 150000,\n  \"durationDays\": 5,\n  \"maxGroupSize\": 10,\n  \"difficulty\": \"Moderate\",\n  \"imageUrl\": \"https://example.com/image.jpg\",\n  \"inclusions\": \"Park fees, Accommodation, Meals\",\n  \"exclusions\": \"Flights, Insurance\",\n  \"isActive\": true\n}"
+                },
+                "description": "Create a new tour"
+              }
+            },
+            {
+              "name": "Update Tour",
+              "request": {
+                "method": "PUT",
+                "url": "{{tour_service_url}}/api/tours/1",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Safari Adventure\",\n  \"description\": \"Updated description\",\n  \"pricePerPerson\": 180000,\n  \"durationDays\": 6,\n  \"maxGroupSize\": 12,\n  \"difficulty\": \"Moderate\",\n  \"isActive\": true\n}"
+                },
+                "description": "Update an existing tour"
+              }
+            },
+            {
+              "name": "Delete Tour",
+              "request": {
+                "method": "DELETE",
+                "url": "{{tour_service_url}}/api/tours/1",
+                "description": "Delete a tour by ID"
+              }
+            },
+            {
+              "name": "Add Destination to Tour",
+              "request": {
+                "method": "POST",
+                "url": "{{tour_service_url}}/api/tours/1/destinations/2",
+                "description": "Add a destination to a tour"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Destinations",
+          "item": [
+            {
+              "name": "Get All Destinations",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/destinations",
+                "description": "Retrieve all destinations"
+              }
+            },
+            {
+              "name": "Get Destination by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/destinations/1",
+                "description": "Retrieve a specific destination"
+              }
+            },
+            {
+              "name": "Search Destinations by Name",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/destinations/search?name=Mara",
+                "description": "Search destinations by name"
+              }
+            },
+            {
+              "name": "Get Destinations by Region",
+              "request": {
+                "method": "GET",
+                "url": "{{tour_service_url}}/api/destinations/region/Narok County",
+                "description": "Get destinations in a specific region"
+              }
+            },
+            {
+              "name": "Create Destination",
+              "request": {
+                "method": "POST",
+                "url": "{{tour_service_url}}/api/destinations",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Hell's Gate National Park\",\n  \"description\": \"A stunning park with dramatic gorges\",\n  \"region\": \"Nakuru County\",\n  \"imageUrl\": \"https://example.com/hellsgate.jpg\",\n  \"highlights\": \"Rock climbing, Cycling, Hot springs\"\n}"
+                },
+                "description": "Create a new destination"
+              }
+            },
+            {
+              "name": "Update Destination",
+              "request": {
+                "method": "PUT",
+                "url": "{{tour_service_url}}/api/destinations/1",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Maasai Mara National Reserve\",\n  \"description\": \"Updated description\",\n  \"region\": \"Narok County\"\n}"
+                },
+                "description": "Update an existing destination"
+              }
+            },
+            {
+              "name": "Delete Destination",
+              "request": {
+                "method": "DELETE",
+                "url": "{{tour_service_url}}/api/destinations/1",
+                "description": "Delete a destination"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hotel Service",
+      "description": "Endpoints for managing hotels and rooms",
+      "item": [
+        {
+          "name": "Hotels",
+          "item": [
+            {
+              "name": "Get All Hotels",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/hotels",
+                "description": "Retrieve all hotels"
+              }
+            },
+            {
+              "name": "Get Active Hotels",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/hotels/active",
+                "description": "Retrieve only active hotels"
+              }
+            },
+            {
+              "name": "Get Hotel by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/hotels/1",
+                "description": "Retrieve a specific hotel with its rooms"
+              }
+            },
+            {
+              "name": "Search Hotels by Location",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/hotels/search/location?location=Mara",
+                "description": "Search hotels by location"
+              }
+            },
+            {
+              "name": "Search Hotels by Name",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/hotels/search/name?name=Serena",
+                "description": "Search hotels by name"
+              }
+            },
+            {
+              "name": "Get Hotels by Min Rating",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/hotels/rating/4",
+                "description": "Get hotels with minimum star rating"
+              }
+            },
+            {
+              "name": "Create Hotel",
+              "request": {
+                "method": "POST",
+                "url": "{{hotel_service_url}}/api/hotels",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"New Safari Lodge\",\n  \"description\": \"A beautiful new lodge\",\n  \"location\": \"Maasai Mara\",\n  \"address\": \"Mara Triangle, Narok County\",\n  \"starRating\": 5,\n  \"imageUrl\": \"https://example.com/lodge.jpg\",\n  \"phoneNumber\": \"+254700123456\",\n  \"email\": \"info@newlodge.co.ke\",\n  \"amenities\": \"Pool, Spa, Restaurant, WiFi\",\n  \"isActive\": true\n}"
+                },
+                "description": "Create a new hotel"
+              }
+            },
+            {
+              "name": "Update Hotel",
+              "request": {
+                "method": "PUT",
+                "url": "{{hotel_service_url}}/api/hotels/1",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Safari Lodge\",\n  \"description\": \"Updated description\",\n  \"location\": \"Maasai Mara\",\n  \"starRating\": 5,\n  \"isActive\": true\n}"
+                },
+                "description": "Update an existing hotel"
+              }
+            },
+            {
+              "name": "Delete Hotel",
+              "request": {
+                "method": "DELETE",
+                "url": "{{hotel_service_url}}/api/hotels/1",
+                "description": "Delete a hotel"
+              }
+            },
+            {
+              "name": "Add Room to Hotel",
+              "request": {
+                "method": "POST",
+                "url": "{{hotel_service_url}}/api/hotels/1/rooms",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"roomType\": \"Executive Suite\",\n  \"description\": \"Luxurious suite with panoramic views\",\n  \"pricePerNight\": 45000,\n  \"capacity\": 2,\n  \"quantity\": 5,\n  \"amenities\": \"King bed, Balcony, Mini bar, Safe\",\n  \"isAvailable\": true\n}"
+                },
+                "description": "Add a room type to a hotel"
+              }
+            },
+            {
+              "name": "Get Rooms by Hotel",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/hotels/1/rooms",
+                "description": "Get all rooms for a specific hotel"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rooms",
+          "item": [
+            {
+              "name": "Get All Rooms",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/rooms",
+                "description": "Retrieve all rooms"
+              }
+            },
+            {
+              "name": "Get Room by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/rooms/1",
+                "description": "Retrieve a specific room"
+              }
+            },
+            {
+              "name": "Get Available Rooms",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/rooms/available",
+                "description": "Get all available rooms"
+              }
+            },
+            {
+              "name": "Search Rooms by Type",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/rooms/search/type?type=Suite",
+                "description": "Search rooms by type"
+              }
+            },
+            {
+              "name": "Get Rooms by Max Price",
+              "request": {
+                "method": "GET",
+                "url": "{{hotel_service_url}}/api/rooms/max-price/30000",
+                "description": "Get rooms under a certain price per night"
+              }
+            },
+            {
+              "name": "Update Room",
+              "request": {
+                "method": "PUT",
+                "url": "{{hotel_service_url}}/api/rooms/1",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"roomType\": \"Deluxe Room\",\n  \"pricePerNight\": 38000,\n  \"capacity\": 2,\n  \"isAvailable\": true\n}"
+                },
+                "description": "Update room details"
+              }
+            },
+            {
+              "name": "Delete Room",
+              "request": {
+                "method": "DELETE",
+                "url": "{{hotel_service_url}}/api/rooms/1",
+                "description": "Delete a room"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Booking Service",
+      "description": "Endpoints for managing bookings and customers",
+      "item": [
+        {
+          "name": "Bookings",
+          "item": [
+            {
+              "name": "Get All Bookings",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings",
+                "description": "Retrieve all bookings"
+              }
+            },
+            {
+              "name": "Get Booking by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings/1",
+                "description": "Retrieve a specific booking"
+              }
+            },
+            {
+              "name": "Get Booking by Reference",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings/reference/SAF-1234567890",
+                "description": "Retrieve booking by reference number"
+              }
+            },
+            {
+              "name": "Create Booking",
+              "request": {
+                "method": "POST",
+                "url": "{{booking_service_url}}/api/bookings",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"tourId\": 1,\n  \"hotelId\": 1,\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phoneNumber\": \"+254700123456\",\n  \"nationality\": \"Kenyan\",\n  \"startDate\": \"2025-02-01\",\n  \"endDate\": \"2025-02-05\",\n  \"numberOfGuests\": 2,\n  \"specialRequests\": \"Vegetarian meals required\"\n}"
+                },
+                "description": "Create a new booking"
+              }
+            },
+            {
+              "name": "Confirm Booking",
+              "request": {
+                "method": "PUT",
+                "url": "{{booking_service_url}}/api/bookings/1/confirm",
+                "description": "Confirm a pending booking"
+              }
+            },
+            {
+              "name": "Cancel Booking",
+              "request": {
+                "method": "PUT",
+                "url": "{{booking_service_url}}/api/bookings/1/cancel",
+                "description": "Cancel a booking"
+              }
+            },
+            {
+              "name": "Delete Booking",
+              "request": {
+                "method": "DELETE",
+                "url": "{{booking_service_url}}/api/bookings/1",
+                "description": "Delete a booking"
+              }
+            },
+            {
+              "name": "Get Bookings by Customer",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings/customer/1",
+                "description": "Get all bookings for a customer"
+              }
+            },
+            {
+              "name": "Get Bookings by Tour",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings/tour/1",
+                "description": "Get all bookings for a tour"
+              }
+            },
+            {
+              "name": "Get Bookings by Status",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings/status/PENDING",
+                "description": "Get bookings by status (PENDING, CONFIRMED, CANCELLED, COMPLETED)"
+              }
+            },
+            {
+              "name": "Get Bookings by Date Range",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings/date-range?start=2025-01-01&end=2025-12-31",
+                "description": "Get bookings within a date range"
+              }
+            },
+            {
+              "name": "Get Bookings by Email",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/bookings/email/john.doe@example.com",
+                "description": "Get bookings by customer email"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customers",
+          "item": [
+            {
+              "name": "Get All Customers",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/customers",
+                "description": "Retrieve all customers"
+              }
+            },
+            {
+              "name": "Get Customer by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/customers/1",
+                "description": "Retrieve a specific customer"
+              }
+            },
+            {
+              "name": "Get Customer by Email",
+              "request": {
+                "method": "GET",
+                "url": "{{booking_service_url}}/api/customers/email/john.kamau@example.com",
+                "description": "Retrieve customer by email"
+              }
+            },
+            {
+              "name": "Create Customer",
+              "request": {
+                "method": "POST",
+                "url": "{{booking_service_url}}/api/customers",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Wanjiku\",\n  \"email\": \"jane.wanjiku@example.com\",\n  \"phoneNumber\": \"+254711223344\",\n  \"nationality\": \"Kenyan\",\n  \"passportNumber\": \"A12345678\",\n  \"address\": \"Nairobi, Kenya\"\n}"
+                },
+                "description": "Create a new customer"
+              }
+            },
+            {
+              "name": "Update Customer",
+              "request": {
+                "method": "PUT",
+                "url": "{{booking_service_url}}/api/customers/1",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Wanjiku\",\n  \"email\": \"jane.wanjiku@example.com\",\n  \"phoneNumber\": \"+254711223344\",\n  \"nationality\": \"Kenyan\"\n}"
+                },
+                "description": "Update customer details"
+              }
+            },
+            {
+              "name": "Delete Customer",
+              "request": {
+                "method": "DELETE",
+                "url": "{{booking_service_url}}/api/customers/1",
+                "description": "Delete a customer"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+.hotels-page {
+  min-height: 100vh;
+}
+
+.hotels-header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-color) 100%);
+}
+
+.hotels-filter {
+  display: flex;
+  gap: 20px;
+  background: var(--text-white);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.hotels-filter .search-wrapper {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-light);
+  padding: 5px 15px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border-color);
+}
+
+.hotels-filter .search-wrapper:focus-within {
+  border-color: var(--secondary-color);
+}
+
+.hotels-filter .search-input {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  outline: none;
+}
+
+.rating-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rating-filter label {
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.rating-filter select {
+  padding: 10px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-light);
+}
+
+.hotels-results {
+  margin-top: 20px;
+}
+
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+@media (max-width: 768px) {
+  .hotels-filter {
+    flex-direction: column;
+  }
+
+  .hotels-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,238 @@
+.confirmation-page {
+  min-height: 100vh;
+  background: var(--bg-light);
+  padding: 40px 20px;
+}
+
+.confirmation-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.confirmation-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--secondary-color);
+  color: var(--text-white);
+  font-size: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.confirmation-header h1 {
+  font-size: 2rem;
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+.success-message {
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+.confirmation-card {
+  background: var(--text-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.booking-reference {
+  text-align: center;
+  padding: 20px;
+  background: var(--bg-cream);
+  border-radius: var(--radius);
+  margin-bottom: 25px;
+}
+
+.booking-reference .label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 5px;
+}
+
+.booking-reference .reference {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  letter-spacing: 2px;
+}
+
+.confirmation-details h3 {
+  font-size: 1.3rem;
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+}
+
+.detail-group {
+  margin-bottom: 25px;
+}
+
+.detail-group h4 {
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bg-cream);
+}
+
+.detail-label {
+  color: var(--text-light);
+}
+
+.detail-value {
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.status-badge {
+  padding: 4px 12px;
+  background: #fff3cd;
+  color: #856404;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.total-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: var(--secondary-color);
+  color: var(--text-white);
+  border-radius: var(--radius);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.special-requests {
+  margin-top: 25px;
+  padding: 20px;
+  background: var(--bg-light);
+  border-radius: var(--radius);
+}
+
+.special-requests h4 {
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+.special-requests p {
+  color: var(--text-light);
+}
+
+.confirmation-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  background: var(--text-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.info-icon {
+  font-size: 1.5rem;
+}
+
+.info-card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.btn-secondary,
+.btn-primary {
+  padding: 14px 30px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--secondary-color);
+  border: 2px solid var(--secondary-color);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-color);
+  color: var(--text-white);
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--text-dark);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.confirmation-footer {
+  text-align: center;
+  padding: 30px;
+  background: var(--text-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.confirmation-footer p {
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.confirmation-footer .contact-info {
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.swahili-goodbye {
+  color: var(--primary-dark);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .confirmation-actions {
+    flex-direction: column;
+  }
+
+  .booking-reference .reference {
+    font-size: 1.4rem;
+  }
+}
